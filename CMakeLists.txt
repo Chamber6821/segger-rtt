@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.31)
-project(RTT VERSION 8.56a LANGUAGES C)
+project(RTT VERSION 8.56.0 LANGUAGES C ASM)
 
-add_library(${CMAKE_PROJECT_NAME}
+add_library(${PROJECT_NAME}
   RTT/SEGGER_RTT.c
-  SEGGER_RTT_ASM_ARMv7M.S
-  SEGGER_RTT_printf.c)
+  RTT/SEGGER_RTT_ASM_ARMv7M.S
+  RTT/SEGGER_RTT_printf.c)
 
-target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC
+target_include_directories(${PROJECT_NAME} PUBLIC
   ${CMAKE_SOURCE_DIR}/config)
